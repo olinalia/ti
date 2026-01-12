@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gorras">
+    <meta name="keywords" content="gorras, caps, moda, estilo, summit caps, colección exclusiva">
+    <meta name="author" content="Gorras">
+    <title>Gorras:  Estilos Únicos</title>
+    
+    <!-- 
+        INSTRUCCIONES IMPORTANTES:
+        1. Crea una carpeta llamada 'ftosgorras' en el mismo nivel que este archivo.
+        2. Sube tus 100 imágenes allí, nombradas como 'gorra-01.jpeg' hasta 'gorra-100.jpeg' (y 'gorra-destacada.jpeg' para el hero).
+        3. Reemplaza nombres, precios y links de WhatsApp con tus datos reales en el archivo script.js.
+        -->
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Serif y Sans Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark': '#0a0a0a',
+                        'light': '#ffffff',
+                        'accent': '#d4af37',
+                        'gray-light': '#1a1a1a',
+                        'text-secondary': '#a0a0a0',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float-slow 8s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.4s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'float-slow': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(212, 175, 55, 0.3)' },
+                            '100%': { boxShadow: '0 0 40px rgba(212, 175, 55, 0.6)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                    },
+                    backdropBlur: {
+                        'xl': '20px',
+                    },
+                },
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-dark text-light overflow-x-hidden">
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-dark z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p class="text-text-secondary">Cargando colección...</p>
+        </div>
+    </div>
+
+    <!-- Gradient Cursor Effect -->
+    <div id="gradientCursor" class="fixed pointer-events-none z-10 rounded-full opacity-50"></div>
+
+    <!-- Header Navigation -->
+    <header id="header" class="fixed top-0 w-full z-40 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-accent to-accent/80 rounded-xl flex items-center justify-center">
+                        <svg class="w-7 h-7 text-dark" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                            <circle cx="12" cy="12" r="5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-serif text-light font-bold">Gorras originales</h1>
+                        <p class="text-xs text-text-secondary">Estilos Únicos</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="nav-link text-text-secondary hover:text-light transition-colors duration-300">Inicio</a>
+                    <a href="#catalogo" class="nav-link text-text-secondary hover:text-light transition-colors duration-300">Catálogo</a>
+                    <a href="#contacto" class="nav-link text-text-secondary hover:text-light transition-colors duration-300">Contacto</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-light">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-light/95 backdrop-blur-xl border-t border-text-secondary/20">
+            <div class="container mx-auto px-6 py-4 space-y-4">
+                <a href="#inicio" class="block text-text-secondary hover:text-light transition-colors duration-300">Inicio</a>
+                <a href="#catalogo" class="block text-text-secondary hover:text-light transition-colors duration-300">Catálogo</a>
+                <a href="#contacto" class="block text-text-secondary hover:text-light transition-colors duration-300">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="inicio" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+            <!-- Background Effects -->
+            <div class="absolute inset-0">
+                <div class="absolute top-20 left-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-float"></div>
+                <div class="absolute bottom-20 right-20 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+            </div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Left Content -->
+                    <div class="space-y-8">
+                        <div class="space-y-4">
+                            <h1 class="text-5xl lg:text-7xl font-serif text-light leading-tight animate-slide-up">
+                                Gorras:
+                                <span class="block text-accent">Estilos Únicos</span>
+                            </h1>
+                            
+                            <p class="text-xl lg:text-2xl text-text-secondary font-light animate-slide-up" style="animation-delay: 0.2s;">
+                                Conoce nuestra colección con precios claros y pedido directo por WhatsApp.
+                            </p>
+                        </div>
+
+                        <div class="animate-slide-up" style="animation-delay: 0.4s;">
+                            <a href="#catalogo" class="inline-flex items-center space-x-3 bg-accent hover:bg-accent/90 text-dark px-8 py-4 rounded-full font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-accent/25">
+                                <span>Explorar Catálogo</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="animate-slide-up" style="animation-delay: 0.6s;">
+                            <div class="flex items-center space-x-8 text-text-secondary">
+                                <div class="flex items-center space-x-2">
+                                    <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <span>Edición Limitada</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span>Calidad Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Content - Featured Cap -->
+                    <div class="relative flex justify-center lg:justify-end">
+                        <div class="relative">
+                            <!-- Floating cap image -->
+                            <div class="relative z-10 animate-float-slow">
+                                <div class="w-80 h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden bg-gray-light/20 backdrop-blur-sm border border-text-secondary/10">
+                                    <img src="ftosgorras/gorra-destacada.jpeg" alt="Gorra Destacada" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+
+                            <!-- Glow effect -->
+                            <div class="absolute inset-0 rounded-2xl bg-accent/20 blur-3xl animate-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="catalogo" class="py-20 lg:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-serif text-light mb-4">
+                        Colección
+                        <span class="text-accent"> Completa</span>
+                    </h2>
+                    <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                        Explora nuestros diseños exclusivos con precios transparentes y pedido directo por WhatsApp
+                    </p>
+                </div>
+
+                <!-- Grid de Gorras -->
+                <div id="capsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+                    <!-- Las gorras se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal para Vista Previa de Gorra -->
+    <div id="capModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gray-light rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-gray-light border-b border-text-secondary/20 p-6 flex items-center justify-between">
+                <h3 id="modalTitle" class="text-2xl font-serif text-light"></h3>
+                <button id="closeModal" class="text-text-secondary hover:text-light transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Imagen Grande -->
+                    <div class="space-y-4">
+                        <div class="aspect-square bg-gray-light/20 rounded-xl overflow-hidden">
+                            <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Información del Producto -->
+                    <div class="space-y-6">
+                        <div>
+                            <p id="modalDescription" class="text-text-secondary mb-4"></p>
+                            <div class="flex items-center space-x-2 mb-6">
+                                <span class="text-4xl font-serif text-light" id="modalPrice"></span>
+                            </div>
+                        </div>
+
+                        <!-- Botón de WhatsApp -->
+                        <div class="space-y-4">
+                            <a id="modalWhatsApp" href="#" target="_blank" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center space-x-3">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.149-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.081 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                                </svg>
+                                <span>Pedir por WhatsApp</span>
+                            </a>
+                            
+                            <div class="text-center text-text-secondary text-sm">
+                                <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                Respuesta inmediata
+                            </div>
+                        </div>
+
+                        <!-- Características -->
+                        <div class="border-t border-text-secondary/20 pt-6">
+                            <h4 class="font-serif text-light mb-4">Características</h4>
+                            <ul class="space-y-2 text-text-secondary" id="modalFeatures">
+                                <li class="flex items-center space-x-2">
+                                    <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span>Material premium</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span>Diseño exclusivo</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span>Limited edition</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-gray-light border-t border-text-secondary/20 py-12 lg:py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-accent to-accent/80 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-dark" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                <circle cx="12" cy="12" r="5"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-serif text-light">Summit Caps</span>
+                    </div>
+                    <p class="text-text-secondary mb-4">
+                        100 estilos únicos para expresar tu personalidad con estilo y calidad premium.
+                    </p>
+                </div>
+                
+                <!-- Contacto -->
+                <div>
+                    <h3 class="text-light font-serif mb-4">Contacto</h3>
+                    <div class="space-y-3">
+                        <a href="https://wa.me/52557541088695?text=Hola%20quiero%20consultar%20sobre%20las%20gorras" target="_blank" class="flex items-center space-x-2 text-text-secondary hover:text-accent transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.149-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.081 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                            <span>WhatsApp: +52 55 7541 088695</span>
+                        </a>
+                        <div class="flex items-center space-x-2 text-text-secondary">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>info@summitcaps.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div>
+                    <h3 class="text-light font-serif mb-4">Información</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-text-secondary hover:text-accent transition-colors duration-300">Envíos</a></li>
+                        <li><a href="#" class="text-text-secondary hover:text-accent transition-colors duration-300">Tallas</a></li>
+                        <li><a href="#" class="text-text-secondary hover:text-accent transition-colors duration-300">Garantía</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-text-secondary/20 pt-8 text-center">
+                <p class="text-text-secondary">
+                    © 2024 Summit Caps. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
